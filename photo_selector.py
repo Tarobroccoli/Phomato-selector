@@ -1,5 +1,7 @@
 #!/usr/bin/python3
-"""Photo Selector: swipe through a folder and copy the photos worth keeping.
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Tarobroccoli
+"""Phomato: swipe through a folder and copy the photos worth keeping.
 
 Right = keep (copied to the destination), left = discard (nothing happens),
 up = undecided (back into the pile at random), down = undo.
@@ -46,6 +48,8 @@ gi.require_version("Gsk", "4.0")
 from gi.repository import (  # noqa: E402
     Gdk, GdkPixbuf, Gio, GLib, Graphene, Gsk, Gtk, Pango)
 
+# The app was first called Photo Selector. These two keep the old name so that
+# saved progress and pinned launchers still work.
 APP_ID = "io.local.PhotoSelector"
 CONFIG_DIR = Path(GLib.get_user_config_dir()) / "photo-selector"
 EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".avif",
@@ -504,7 +508,7 @@ entry selection { background: #ef4026; color: #ffffff; }
 
 class Window(Gtk.ApplicationWindow):
     def __init__(self, app):
-        super().__init__(application=app, title="Photo Selector",
+        super().__init__(application=app, title="Phomato",
                          default_width=1000, default_height=720)
         self.session = None
         self.held = set()
@@ -532,7 +536,7 @@ class Window(Gtk.ApplicationWindow):
                       valign=Gtk.Align.CENTER, halign=Gtk.Align.CENTER,
                       width_request=620)
         box.append(Doodle())
-        box.append(self.label("Photo Selector", "title-big", margin_bottom=14))
+        box.append(self.label("Phomato", "title-big", margin_bottom=14))
         self.source_entry = self.folder_row(
             box, "Photos to sort", self.on_source_picked)
         self.dest_entry = self.folder_row(

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Adds Photo Selector to the app menu for the current user.
+# Adds Phomato to the app menu for the current user.
 # The menu entry points at this folder, so run it again if you move the folder.
 set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
@@ -16,7 +16,7 @@ mkdir -p "$apps"
 cat > "$apps/photo-selector.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Photo Selector
+Name=Phomato
 Comment=Swipe through photos and copy the ones to keep
 Exec=/usr/bin/python3 "$here/photo_selector.py"
 Icon=$here/icon-camera-tomato.svg
@@ -24,4 +24,4 @@ Terminal=false
 Categories=Graphics;
 StartupWMClass=io.local.PhotoSelector
 EOF
-echo "Installed. Look for Photo Selector in your app menu."
+echo "Installed. Look for Phomato in your app menu."

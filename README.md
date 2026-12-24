@@ -1,8 +1,8 @@
 <img src="icon-camera-tomato.svg" width="96" alt="">
 
-# Photo Selector
+# Phomato
 
-Sort a big folder of photos by swiping. Keepers are copied to another folder;
+*Photo + tomato.* Sort a big folder of photos by swiping. Keepers are copied to another folder;
 your originals are never moved, changed or deleted.
 
 ![Sorting photos](docs/screenshot.png)
@@ -43,6 +43,12 @@ Or run it without installing: `/usr/bin/python3 photo_selector.py`
 ```sh
 /usr/bin/python3 -m unittest
 ```
+
+## License
+
+Copyright (C) 2026 Tarobroccoli. The code is free software under the
+[GNU General Public License](LICENSE), version 3 or later. The bundled font is a
+separate work with its own license, see below.
 
 ## Credits
 
